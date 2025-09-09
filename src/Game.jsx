@@ -1,4 +1,4 @@
-import React from "react";
+import React, { useState } from "react";
 
 import PaperImg from "./assets/Paper.svg";
 import RockImg from "./assets/Rock.svg";
@@ -6,16 +6,22 @@ import ScissorsImg from "./assets/Scissors.svg";
 
 //логика смена картинок
 /* если при нажатие вытаскивается {названия} и она соотвествует названия 
-кнопки то меняется картинка у игрока  */
+кнопки то меняется картинка  */
 export const Game = () => {
+  const Images = {
+    PAPER: PaperImg,
+    ROCK: RockImg,
+    SCISSORS: ScissorsImg,
+  };
+  const [PlayerChoice, SetPlayerChoice] = useState("PAPER");
   const playerScour = 0;
   const computerScour = 0;
+  console.log(PlayerChoice);
   const ClickReset = () => {
     console.log("перезапустить игру");
   };
-
   const ClickSelect = (event) => {
-    console.log(event.target.textContent);
+    SetPlayerChoice(event.target.textContent);
   };
   const onChangeHandler = () => {
     console.log("нажалась кнопка");
@@ -28,11 +34,9 @@ export const Game = () => {
       <p>PLAYER SCORE:{playerScour} </p>
       <p>COMPUTER SCORE: {computerScour} </p>
       <h1>YOU WON ! 🎉</h1>
-      <img src={PaperImg} alt="" />
+      <img src={Images[PlayerChoice]} alt="" />
       <h2>VS</h2>
-      <button>
-        <img src={RockImg} alt="" />
-      </button>
+      <img src={RockImg} alt="" />
       <button onChange={onChangeHandler} onClick={ClickSelect}>
         ROCK
       </button>
