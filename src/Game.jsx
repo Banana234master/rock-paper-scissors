@@ -41,9 +41,10 @@ export const Game = () => {
       return SetMessage("YOU LOSE ! 😥");
     }
   };
-
   const ClickReset = () => {
-    console.log("перезапустить игру");
+    SetPlayerScour(0);
+    SetComputerScour(0);
+    SetMessage(null);
   };
   const ClickSelect = (event) => {
     SetPlayerChoice(event.target.textContent);
