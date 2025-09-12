@@ -1,24 +1,19 @@
-import React, { useState } from "react";
+import { useDispatch, useSelector } from "react-redux";
 
 import PaperImg from "./assets/Paper.svg";
 import RockImg from "./assets/Rock.svg";
 import ScissorsImg from "./assets/Scissors.svg";
 
-/* правила
-ножницы сильнее бумаги
-бумага сильнее камня
-камень сильнее ножниц */
 export const Game = () => {
+  const dispatch = useDispatch();
+  const { PlayerChoice, ComputerChoice, Message, PlayerScore, ComputerScore } =
+    useSelector((state) => state);
   const Images = {
     PAPER: PaperImg,
     ROCK: RockImg,
     SCISSORS: ScissorsImg,
   };
-  const [PlayerChoice, SetPlayerChoice] = useState("PAPER");
-  const [ComputerChoice, SetComputerChoice] = useState("ROCK");
-  const [Message, SetMessage] = useState(null);
-  const [PlayerScour, SetPlayerScour] = useState(0);
-  const [ComputerScour, SetComputerScour] = useState(0);
+  // пк рандом
   const GetComputerChoise = () => {
     const ComputerPull = ["PAPER", "ROCK", "SCISSORS"];
     const Random = Math.floor(Math.random() * ComputerPull.length);
@@ -26,45 +21,48 @@ export const Game = () => {
     if (Random === 1) return "ROCK";
     return "SCISSORS";
   };
-  const CheckGameStatus = () => {
+  // логика победы
+  const CheckGameStatus = (player, computer) => {
     if (
-      (PlayerChoice === "PAPER" && ComputerChoice === "ROCK") ||
-      (PlayerChoice === "SCISSORS" && ComputerChoice === "PAPER") ||
-      (PlayerChoice === "ROCK" && ComputerChoice === "SCISSORS")
+      (player === "PAPER" && computer === "ROCK") ||
+      (player === "ROCK" && computer === "SCISSORS") ||
+      (player === "SCISSORS" && computer === "PAPER")
     ) {
-      SetPlayerScour((scour) => scour + 1);
-      return SetMessage("YOU WON ! 🎉");
-    } else if (PlayerChoice === ComputerChoice) {
-      return SetMessage("IT'S DRAW ! 🤝");
+      dispatch({ type: "INCREMENT_PLAYER_SCORE" });
+      dispatch({ type: "SET_MASSGE", payload: "YOU WON ! 🎉" });
+    } else if (player === computer) {
+      dispatch({ type: "SET_MESSAGE", payload: "IT'S DRAW ! 🤝" });
     } else {
-      SetComputerScour((scour) => scour + 1);
-      return SetMessage("YOU LOSE ! 😥");
+      dispatch({ type: "INCREMENT_COMPUTER_SCORE" });
+      dispatch({ type: "SET_MASSGE", payload: "YOU LOSE ! 😥" });
     }
   };
+  // кнопки
+
   const ClickReset = () => {
-    SetPlayerScour(0);
-    SetComputerScour(0);
-    SetMessage(null);
+    dispatch({ type: "RESET_GAME" });
   };
-  const ClickSelect = (event) => {
-    SetPlayerChoice(event.target.textContent);
-    SetComputerChoice(GetComputerChoise());
-    CheckGameStatus();
+
+  const ClickSelect = (Player) => {
+    const Computer = GetComputerChoise();
+    dispatch({ type: "SET_PLAYER", payload: Player });
+    dispatch({ type: "SET_COMPUTER", payload: Computer });
+    CheckGameStatus(Player, Computer);
   };
 
   return (
     <div>
       <p>Rock Paper Scissors</p>
       <button onClick={ClickReset}>RESET THE SCORE</button>
-      <p>PLAYER SCORE:{PlayerScour} </p>
-      <p>COMPUTER SCORE: {ComputerScour} </p>
+      <p>PLAYER SCORE:{PlayerScore} </p>
+      <p>COMPUTER SCORE: {ComputerScore} </p>
       <h1>{Message}</h1>
       <img src={Images[PlayerChoice]} alt="" />
       <h2>VS</h2>
       <img src={Images[ComputerChoice]} alt="" />
-      <button onClick={ClickSelect}>ROCK</button>
-      <button onClick={ClickSelect}>PAPER</button>
-      <button onClick={ClickSelect}>SCISSORS</button>
+      <button onClick={() => ClickSelect("ROCK")}>ROCK</button>
+      <button onClick={() => ClickSelect("PAPER")}>PAPER</button>
+      <button onClick={() => ClickSelect("SCISSORS")}>SCISSORS</button>
     </div>
   );
 };

@@ -1,23 +1,32 @@
-import React, { useState } from "react";
+import { useDispatch, useSelector } from "react-redux";
 
 import { Game } from "./Game";
-import Night from "./assets/Night.svg";
-import Sun from "./assets/Sun.svg";
+import NightImg from "./assets/Night.svg";
+import SunImg from "./assets/Sun.svg";
+
+import "./index.css";
 
 export const Play = () => {
-  const [Img, Setimg] = useState(true);
-  const ClickImg = (event) => {
-    console.log(event.target.value, "нажать смена темы");
+  const dispatch = useDispatch();
+  const { Theme } = useSelector((state) => state);
+  const Img = {
+    Sun: SunImg,
+    Night: NightImg,
   };
-  const ClickHandler = (event) => {
-    console.log(event.target.value, "запустить");
+  const ToggeleTheme = () => {
+    if (Theme === "Sun") {
+      dispatch({ type: "SET_THEME", payload: "Night" });
+    } else {
+      dispatch({ type: "SET_THEME", payload: "Sun" });
+    }
   };
+
   return (
     <div>
-      <img src={Sun} alt="" />
-      <button onClick={ClickHandler}>Play</button>
+      <img onClick={ToggeleTheme} src={Img[Theme]} alt="" />
+      <button>Play</button>
       <p>Rock Paper Scissors The game</p>
-      <Game />
+      {/* <Game /> */}
     </div>
   );
 };
