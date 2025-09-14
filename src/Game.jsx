@@ -51,18 +51,57 @@ export const Game = () => {
   };
 
   return (
-    <div>
-      <p>Rock Paper Scissors</p>
-      <button onClick={ClickReset}>RESET THE SCORE</button>
-      <p>PLAYER SCORE:{PlayerScore} </p>
-      <p>COMPUTER SCORE: {ComputerScore} </p>
-      <h1>{Message}</h1>
-      <img src={Images[PlayerChoice]} alt="" />
-      <h2>VS</h2>
-      <img src={Images[ComputerChoice]} alt="" />
-      <button onClick={() => ClickSelect("ROCK")}>ROCK</button>
-      <button onClick={() => ClickSelect("PAPER")}>PAPER</button>
-      <button onClick={() => ClickSelect("SCISSORS")}>SCISSORS</button>
+    <div className="min-h-screen flex items-center justify-center">
+      <section className="container mx-auto flex flex-col gap-8 items-center text-center">
+        <p className="text-[#070A52] font-bold text-3xl">Rock Paper Scissors</p>
+        <section className="flex flex-col gap-4">
+          <button
+            className="text-[#000000] font-bold text-[20px] "
+            onClick={ClickReset}
+          >
+            RESET THE SCORE
+          </button>
+          <section className="flex gap-[143px]">
+            <p className="text-[#000000] font-semibold text-[14px]">
+              PLAYER SCORE: {PlayerScore}{" "}
+            </p>
+            <p className="text-[#000000] font-semibold text-[14px]">
+              COMPUTER SCORE: {ComputerScore}{" "}
+            </p>
+          </section>
+        </section>
+
+        <h1 className="text-[#AF2D2D] font-bold text-[40px]">{Message}</h1>
+
+        <section className="flex gap-[61px]  items-center">
+          <img src={Images[PlayerChoice]} alt="игрок" />
+          <h2 className="text-[#000000] font-bold text-[20px]">VS</h2>
+          <img src={Images[ComputerChoice]} alt="пк" />
+        </section>
+        <p className="text-[#353535] font-medium text-[14px]  ">
+          Choose your move, rock paper or scissors?
+        </p>
+        <section className="flex gap-[48px] ">
+          <button
+            className=" bg-[#DF2E38] rounded-[14px] h-[60px] w-[170px] font-bold text-[25px] text-white hover:bg-red-500"
+            onClick={() => ClickSelect("ROCK")}
+          >
+            ROCK
+          </button>
+          <button
+            className=" bg-[#DF2E38] rounded-[14px] h-[60px] w-[170px] font-bold text-[25px] text-white hover:bg-red-500"
+            onClick={() => ClickSelect("PAPER")}
+          >
+            PAPER
+          </button>
+          <button
+            className="bg-[#DF2E38] rounded-[14px] h-[60px] w-[170px] font-bold text-[25px] text-white hover:bg-red-500"
+            onClick={() => ClickSelect("SCISSORS")}
+          >
+            SCISSORS
+          </button>
+        </section>
+      </section>
     </div>
   );
 };
