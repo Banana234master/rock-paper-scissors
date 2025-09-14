@@ -11,7 +11,7 @@ const startState = {
   Message: null,
   PlayerScore: 0,
   ComputerScore: 0,
-  Theme: "Sun",
+  Theme: "Night",
 };
 const reducer = (state = startState, action) => {
   switch (action.type) {

@@ -14,39 +14,31 @@ export const Play = () => {
     Night: NightImg,
   };
   const ToggeleTheme = () => {
-    if (Theme === "Sun") {
-      dispatch({ type: "SET_THEME", payload: "Night" });
-    } else {
+    if (Theme === "Night") {
       dispatch({ type: "SET_THEME", payload: "Sun" });
+    } else {
+      dispatch({ type: "SET_THEME", payload: "Night" });
     }
   };
 
   return (
-    <div className="  mx-auto contain-content  flex flex-col gap-50">
-      <div className="flex justify-end p-11">
-        <img
-          class="   w-18 h-18"
-          onClick={ToggeleTheme}
-          src={Img[Theme]}
-          alt=""
-        />
+    <div className="container mx-auto flex flex-col min-h-screen justify-center items-center ">
+      <div className="absolute top-[44px] right-[44px] ">
+        <img class="   " onClick={ToggeleTheme} src={Img[Theme]} alt="" />
       </div>
 
-      <div class="flex gap-8 justify-center">
-        <button
-          className="w-42 h-22 rounded-2xl  bg-red-600 font-bold text-3xl text-white
-         hover:bg-red-500"
-        >
+      <div className="flex gap-8 items-center justify-center">
+        <button className="bg-[#DF2E38] w-[168px] h-[90px] rounded-[14px] text-white font-bold text-[27px] flex items-center justify-center  hover:bg-red-500">
           Play
         </button>
-        <div className="w-94 h-22">
-          <p className="font-bold text-4xl text-blue-950">
-            Rock Paper Scissors The game
-          </p>
-        </div>
+        <p className="text-[37px] font-bold text-[#070A52] leading-tight">
+          Rock Paper Scissors
+          <br />
+          The game
+        </p>
       </div>
 
-      <Game />
+      {/* <Game /> */}
     </div>
   );
 };
