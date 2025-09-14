@@ -1,9 +1,13 @@
-// import { StrictMode } from "react";
+import { StrictMode } from "react";
+
 import { createRoot } from "react-dom/client";
 import { Provider } from "react-redux";
+import { BrowserRouter } from "react-router-dom";
 import { createStore } from "redux";
 
-import { Play } from "./Play";
+import { App } from "./App";
+
+import "./index.css";
 
 const startState = {
   PlayerChoice: "PAPER",
@@ -35,7 +39,9 @@ const reducer = (state = startState, action) => {
 };
 const Store = createStore(reducer);
 createRoot(document.getElementById("root")).render(
-  <Provider store={Store}>
-    <Play />
-  </Provider>,
+  <BrowserRouter>
+    <Provider store={Store}>
+      <App />
+    </Provider>
+  </BrowserRouter>,
 );

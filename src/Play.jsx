@@ -1,10 +1,9 @@
 import { useDispatch, useSelector } from "react-redux";
+import { Link } from "react-router-dom";
 
 import { Game } from "./Game";
 import NightImg from "./assets/Night.svg";
 import SunImg from "./assets/Sun.svg";
-
-import "./index.css";
 
 export const Play = () => {
   const dispatch = useDispatch();
@@ -28,17 +27,18 @@ export const Play = () => {
       </div>
 
       <div className="flex gap-8 items-center justify-center">
-        <button className="bg-[#DF2E38] w-[168px] h-[90px] rounded-[14px] text-white font-bold text-[27px] flex items-center justify-center  hover:bg-red-500">
-          Play
-        </button>
+        <Link to="/Game">
+          <button className="bg-[#DF2E38] w-[168px] h-[90px] rounded-[14px] text-white font-bold text-[27px] flex items-center justify-center  hover:bg-red-500">
+            Play
+          </button>
+        </Link>
+
         <p className="text-[37px] font-bold text-[#070A52] leading-tight">
           Rock Paper Scissors
           <br />
           The game
         </p>
       </div>
-
-      {/* <Game /> */}
     </div>
   );
 };
