@@ -2,8 +2,8 @@ import { useEffect } from "react";
 
 import { useDispatch, useSelector } from "react-redux";
 
-import DarkImg from "./assets/Night.svg";
-import LightImg from "./assets/Sun.svg";
+import DarkImg from "./assets/Theme/Dark.svg";
+import LightImg from "./assets/Theme/Light.svg";
 
 export const ThemeToggels = () => {
   const dispatch = useDispatch();
@@ -30,7 +30,7 @@ export const ThemeToggels = () => {
     }
   };
 
-  /* надо сделать смену направление в заимости от того кто это пк или игрок ,адаптив */
+  /* надо адаптив */
   return (
     <>
       <div className="absolute top-11 right-11 ">

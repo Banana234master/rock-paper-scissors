@@ -1,9 +1,9 @@
 import { useDispatch, useSelector } from "react-redux";
 
 import { ThemeToggels } from "./ThemeToggels";
-import PaperImg from "./assets/Paper.svg";
-import RockImg from "./assets/Rock.svg";
-import ScissorsImg from "./assets/Scissors.svg";
+import PaperImg from "./assets/Game/Paper.svg";
+import RockImg from "./assets/Game/Rock.svg";
+import ScissorsImg from "./assets/Game/Scissors.svg";
 
 export const Game = () => {
   const dispatch = useDispatch();
@@ -66,10 +66,10 @@ export const Game = () => {
           </button>
           <section className="flex gap-[143px]">
             <p className="text-[#000000] dark:text-[#FFFFFF] font-semibold text-[14px]">
-              PLAYER SCORE: {PlayerScore}{" "}
+              PLAYER SCORE: {PlayerScore}
             </p>
             <p className="text-[#000000]  dark:text-[#FFFFFF] font-semibold text-[14px]">
-              COMPUTER SCORE: {ComputerScore}{" "}
+              COMPUTER SCORE: {ComputerScore}
             </p>
           </section>
         </section>
@@ -80,7 +80,7 @@ export const Game = () => {
 
         <section className="flex gap-[61px]  items-center">
           <img
-            className="dark:invert "
+            className="dark:invert scale-x-[-1] "
             src={Images[PlayerChoice]}
             alt="игрок"
           />
