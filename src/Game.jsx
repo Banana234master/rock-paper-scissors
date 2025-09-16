@@ -1,5 +1,6 @@
 import { useDispatch, useSelector } from "react-redux";
 
+import { ThemeToggels } from "./ThemeToggels";
 import PaperImg from "./assets/Paper.svg";
 import RockImg from "./assets/Rock.svg";
 import ScissorsImg from "./assets/Scissors.svg";
@@ -31,14 +32,13 @@ export const Game = () => {
       dispatch({ type: "INCREMENT_PLAYER_SCORE" });
       dispatch({ type: "SET_MASSGE", payload: "YOU WON ! 🎉" });
     } else if (player === computer) {
-      dispatch({ type: "SET_MESSAGE", payload: "IT'S DRAW ! 🤝" });
+      dispatch({ type: "SET_MASSGE", payload: "IT'S DRAW ! 🤝" });
     } else {
       dispatch({ type: "INCREMENT_COMPUTER_SCORE" });
       dispatch({ type: "SET_MASSGE", payload: "YOU LOSE ! 😥" });
     }
   };
   // кнопки
-
   const ClickReset = () => {
     dispatch({ type: "RESET_GAME" });
   };
@@ -52,50 +52,65 @@ export const Game = () => {
 
   return (
     <div className="min-h-screen flex items-center justify-center">
+      <ThemeToggels />
       <section className="container mx-auto flex flex-col gap-8 items-center text-center">
-        <p className="text-[#070A52] font-bold text-3xl">Rock Paper Scissors</p>
+        <p className="text-[#070A52] dark:text-[#BEBFD1] font-bold text-3xl">
+          Rock Paper Scissors
+        </p>
         <section className="flex flex-col gap-4">
           <button
-            className="text-[#000000] font-bold text-[20px] "
+            className="text-[#000000] dark:text-[#FFFFFF] font-bold text-[20px] "
             onClick={ClickReset}
           >
             RESET THE SCORE
           </button>
           <section className="flex gap-[143px]">
-            <p className="text-[#000000] font-semibold text-[14px]">
+            <p className="text-[#000000] dark:text-[#FFFFFF] font-semibold text-[14px]">
               PLAYER SCORE: {PlayerScore}{" "}
             </p>
-            <p className="text-[#000000] font-semibold text-[14px]">
+            <p className="text-[#000000]  dark:text-[#FFFFFF] font-semibold text-[14px]">
               COMPUTER SCORE: {ComputerScore}{" "}
             </p>
           </section>
         </section>
 
-        <h1 className="text-[#AF2D2D] font-bold text-[40px]">{Message}</h1>
+        <h1 className="text-[#AF2D2D] dark:text-[#6881D8] font-bold text-[40px]">
+          {Message}
+        </h1>
 
         <section className="flex gap-[61px]  items-center">
-          <img src={Images[PlayerChoice]} alt="игрок" />
-          <h2 className="text-[#000000] font-bold text-[20px]">VS</h2>
-          <img src={Images[ComputerChoice]} alt="пк" />
+          <img
+            className="dark:invert "
+            src={Images[PlayerChoice]}
+            alt="игрок"
+          />
+          <h2 className="text-[#000000] dark:text-[#FFFFFF] font-bold text-[20px]">
+            VS
+          </h2>
+          <img
+            className="dark:invert  "
+            src={Images[ComputerChoice]}
+            alt="пк"
+          />
         </section>
-        <p className="text-[#353535] font-medium text-[14px]  ">
+        <p className="text-[#353535] dark:text-[#FFFFFF] font-medium text-[14px]  ">
           Choose your move, rock paper or scissors?
         </p>
         <section className="flex gap-[48px] ">
           <button
-            className=" bg-[#DF2E38] rounded-[14px] h-[60px] w-[170px] font-bold text-[25px] text-white hover:bg-red-500"
+            className=" bg-[#DF2E38] dark:bg-[#2751A3] dark:hover:bg-blue-500 dark:text-white rounded-[14px] h-[60px] w-[170px] font-bold text-[25px] text-white hover:bg-red-500"
             onClick={() => ClickSelect("ROCK")}
           >
             ROCK
           </button>
           <button
-            className=" bg-[#DF2E38] rounded-[14px] h-[60px] w-[170px] font-bold text-[25px] text-white hover:bg-red-500"
+            className=" bg-[#DF2E38] dark:bg-[#2751A3]  dark:hover:bg-blue-500 dark:text-white rounded-[14px] h-[60px] w-[170px] font-bold text-[25px] text-white hover:bg-red-500"
             onClick={() => ClickSelect("PAPER")}
           >
             PAPER
           </button>
           <button
-            className="bg-[#DF2E38] rounded-[14px] h-[60px] w-[170px] font-bold text-[25px] text-white hover:bg-red-500"
+            className="bg-[#DF2E38]  dark:bg-[#2751A3] dark:hover:bg-blue-500 dark:text-white rounded-[14px] h-[60px] w-[170px] font-bold text-[25px] text-white hover:bg-red-500"
             onClick={() => ClickSelect("SCISSORS")}
           >
             SCISSORS

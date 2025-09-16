@@ -15,7 +15,7 @@ const startState = {
   Message: null,
   PlayerScore: 0,
   ComputerScore: 0,
-  Theme: "Night",
+  Theme: "Dark",
 };
 const reducer = (state = startState, action) => {
   switch (action.type) {
@@ -39,9 +39,11 @@ const reducer = (state = startState, action) => {
 };
 const Store = createStore(reducer);
 createRoot(document.getElementById("root")).render(
-  <BrowserRouter>
-    <Provider store={Store}>
-      <App />
-    </Provider>
-  </BrowserRouter>,
+  <StrictMode>
+    <BrowserRouter>
+      <Provider store={Store}>
+        <App />
+      </Provider>
+    </BrowserRouter>
+  </StrictMode>,
 );
