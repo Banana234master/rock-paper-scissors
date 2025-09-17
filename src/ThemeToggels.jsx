@@ -30,16 +30,14 @@ export const ThemeToggels = () => {
     }
   };
 
-  /* надо адаптив */
   return (
-    <>
-      <div className="absolute top-11 right-11 ">
-        <img
-          onClick={ToggeleTheme}
-          src={Img[Theme]}
-          alt="кнопка смена режима"
-        />
-      </div>
-    </>
+    <div className=" absolute top-11 right-11 ">
+      <img
+        onClick={ToggeleTheme}
+        className="w-15 h-15  "
+        src={Img[Theme]}
+        alt="кнопка смена режима"
+      />
+    </div>
   );
 };
