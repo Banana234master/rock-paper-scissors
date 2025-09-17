@@ -5,9 +5,9 @@ import { Provider } from "react-redux";
 import { BrowserRouter } from "react-router-dom";
 import { createStore } from "redux";
 
-import { App } from "./App";
+import { App } from "../components/App";
 
-import "./index.css";
+import "../index.css";
 
 const startState = {
   PlayerChoice: "PAPER",

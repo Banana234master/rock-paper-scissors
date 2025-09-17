@@ -1,9 +1,9 @@
 import { useDispatch, useSelector } from "react-redux";
 
-import { ThemeToggels } from "./ThemeToggels";
-import PaperImg from "./assets/Game/Paper.svg";
-import RockImg from "./assets/Game/Rock.svg";
-import ScissorsImg from "./assets/Game/Scissors.svg";
+import PaperImg from "../../assets/Game/Paper.svg";
+import RockImg from "../../assets/Game/Rock.svg";
+import ScissorsImg from "../../assets/Game/Scissors.svg";
+import { ThemeToggels } from "../func/ThemeToggels";
 
 export const Game = () => {
   const dispatch = useDispatch();

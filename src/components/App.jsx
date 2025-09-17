@@ -1,7 +1,7 @@
 import { Navigate, Route, Routes } from "react-router-dom";
 
-import { Game } from "./Game";
-import { Play } from "./Play";
+import { Game } from "./Game/Game";
+import { Play } from "./Game/Play";
 
 export const App = () => {
   return (

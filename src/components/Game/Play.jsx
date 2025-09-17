@@ -1,6 +1,6 @@
 import { Link } from "react-router-dom";
 
-import { ThemeToggels } from "./ThemeToggels";
+import { ThemeToggels } from "../func/ThemeToggels";
 
 export const Play = () => {
   return (

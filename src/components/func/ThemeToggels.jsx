@@ -2,8 +2,8 @@ import { useEffect } from "react";
 
 import { useDispatch, useSelector } from "react-redux";
 
-import DarkImg from "./assets/Theme/Dark.svg";
-import LightImg from "./assets/Theme/Light.svg";
+import DarkImg from "../../assets/Theme/Dark.svg";
+import LightImg from "../../assets/Theme/Light.svg";
 
 export const ThemeToggels = () => {
   const dispatch = useDispatch();
