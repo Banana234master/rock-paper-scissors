@@ -82,7 +82,7 @@ export const Game = () => {
               COMPUTER SCORE: {ComputerScore}
             </p>
           </section>
-          <h2 className="text-[#AF2D2D] dark:text-[#6881D8] font-bold text-game-message ">
+          <h2 className="text-[#AF2D2D] h-12 dark:text-[#6881D8] font-bold text-game-message ">
             {Message}
           </h2>
         </section>
@@ -107,7 +107,7 @@ export const Game = () => {
         </p>
         <section className="flex gap-3 ">
           <button
-            className="  w-gbtn-w h-gbtn-h rounded-2xl text-game-button-player cursor-pointer
+            className="  w-gbtn-w h-gbtn-h rounded-2xl text-game-button-player cursor-pointer 
              bg-[#DF2E38] dark:bg-[#2751A3] dark:hover:bg-blue-500 dark:text-white   font-bold text-white hover:bg-red-500"
             onClick={() => ClickSelect("ROCK")}
           >
