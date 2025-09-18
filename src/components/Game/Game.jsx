@@ -70,19 +70,22 @@ export const Game = () => {
           </button>
           <section className="flex gap-36">
             <p
-              className=" text-game-scoure
+              className=" text-game-scoure  
             text-[#000000] dark:text-[#FFFFFF] font-semibold "
             >
               PLAYER SCORE: {PlayerScore}
             </p>
             <p
-              className="text-game-scoure
+              className="text-game-scoure 
             text-[#000000]  dark:text-[#FFFFFF] font-semibold "
             >
               COMPUTER SCORE: {ComputerScore}
             </p>
           </section>
-          <h2 className="text-[#AF2D2D] h-12 dark:text-[#6881D8] font-bold text-game-message ">
+          <h2
+            className=" flex justify-center items-center
+          text-[#AF2D2D] h-12 dark:text-[#6881D8] font-bold text-game-message "
+          >
             {Message}
           </h2>
         </section>
