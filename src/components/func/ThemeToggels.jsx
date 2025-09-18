@@ -31,7 +31,7 @@ export const ThemeToggels = () => {
   };
 
   return (
-    <div className=" absolute top-11 right-11 ">
+    <div className=" absolute top-11 right-11  cursor-pointer">
       <img
         onClick={ToggeleTheme}
         className="w-15 h-15  "

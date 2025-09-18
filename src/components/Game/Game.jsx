@@ -63,7 +63,7 @@ export const Game = () => {
         <section className="flex flex-col gap-4">
           <button
             className=" text-game-button 
-            text-[#000000] dark:text-[#FFFFFF] font-bold "
+            text-[#000000] dark:text-[#FFFFFF] font-bold  cursor-pointer"
             onClick={ClickReset}
           >
             RESET THE SCORE
@@ -89,7 +89,7 @@ export const Game = () => {
 
         <section className="flex gap-14  items-center">
           <img
-            className="dark:invert scale-x-[-1] "
+            className="dark:invert scale-x-[-1] cursor-not-allowed "
             src={Images[PlayerChoice]}
             alt="игрок"
           />
@@ -97,7 +97,7 @@ export const Game = () => {
             VS
           </p>
           <img
-            className="dark:invert  "
+            className="dark:invert cursor-not-allowed"
             src={Images[ComputerChoice]}
             alt="пк"
           />
@@ -107,21 +107,21 @@ export const Game = () => {
         </p>
         <section className="flex gap-3 ">
           <button
-            className=" w-gbtn-w h-gbtn-h rounded-2xl text-game-button-player
+            className="  w-gbtn-w h-gbtn-h rounded-2xl text-game-button-player cursor-pointer
              bg-[#DF2E38] dark:bg-[#2751A3] dark:hover:bg-blue-500 dark:text-white   font-bold text-white hover:bg-red-500"
             onClick={() => ClickSelect("ROCK")}
           >
             ROCK
           </button>
           <button
-            className="w-gbtn-w h-gbtn-h rounded-2xl text-game-button-player
+            className="w-gbtn-w h-gbtn-h rounded-2xl text-game-button-player cursor-pointer
              bg-[#DF2E38] dark:bg-[#2751A3]  dark:hover:bg-blue-500 dark:text-white  font-bold  text-white hover:bg-red-500"
             onClick={() => ClickSelect("PAPER")}
           >
             PAPER
           </button>
           <button
-            className="w-gbtn-w h-gbtn-h rounded-2xl text-game-button-player
+            className="w-gbtn-w h-gbtn-h rounded-2xl text-game-button-player cursor-pointer
             bg-[#DF2E38]  dark:bg-[#2751A3] dark:hover:bg-blue-500 dark:text-white font-bold  text-white hover:bg-red-500"
             onClick={() => ClickSelect("SCISSORS")}
           >
