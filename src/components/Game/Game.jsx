@@ -3,7 +3,8 @@ import { useDispatch, useSelector } from "react-redux";
 import PaperImg from "../../assets/Game/Paper.svg";
 import RockImg from "../../assets/Game/Rock.svg";
 import ScissorsImg from "../../assets/Game/Scissors.svg";
-import { ThemeToggels } from "../func/ThemeToggels";
+import { ThemeToggels } from "../Theme/ThemeToggels";
+import { GetComputerChoise } from "./utils/GetComputerChoise";
 
 export const Game = () => {
   const dispatch = useDispatch();
@@ -14,12 +15,7 @@ export const Game = () => {
     ROCK: RockImg,
     SCISSORS: ScissorsImg,
   };
-  // пк рандом
-  const GetComputerChoise = () => {
-    const ComputerPull = ["PAPER", "ROCK", "SCISSORS"];
-    const Random = Math.floor(Math.random() * ComputerPull.length);
-    return ComputerPull[Random];
-  };
+
   // логика победы
   const CheckGameStatus = (player, computer) => {
     if (
