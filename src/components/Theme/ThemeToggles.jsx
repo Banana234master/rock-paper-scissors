@@ -8,23 +8,23 @@ import { ACTION, THEME } from "../Game/constants/game";
 
 export const ThemeToggles = () => {
   const dispatch = useDispatch();
-  const { Theme } = useSelector((state) => state);
+  const { theme } = useSelector((state) => state);
   const IMG = {
     [THEME.LIGHT]: LightImg,
     [THEME.DARK]: DarkImg,
   };
   useEffect(() => {
     const HtmlEl = document.documentElement;
-    if (Theme === THEME.LIGHT) {
+    if (theme === THEME.LIGHT) {
       HtmlEl.classList.add("dark");
       localStorage.setItem("theme", THEME.DARK);
     } else {
       HtmlEl.classList.remove("dark");
       localStorage.setItem("theme", THEME.LIGHT);
     }
-  }, [Theme]);
+  }, [theme]);
   const ToggleTheme = () => {
-    if (Theme === THEME.DARK) {
+    if (theme === THEME.DARK) {
       dispatch({ type: ACTION.SET_THEME, payload: THEME.LIGHT });
     } else {
       dispatch({ type: ACTION.SET_THEME, payload: THEME.DARK });
@@ -35,8 +35,8 @@ export const ThemeToggles = () => {
     <div className=" absolute top-8 right-8  cursor-pointer">
       <img
         onClick={ToggleTheme}
-        className="w-15 h-15  "
-        src={IMG[Theme]}
+        className="w-15 h-15"
+        src={IMG[theme]}
         alt="кнопка смена режима"
       />
     </div>
