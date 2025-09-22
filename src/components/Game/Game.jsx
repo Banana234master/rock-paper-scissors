@@ -3,50 +3,52 @@ import { useDispatch, useSelector } from "react-redux";
 import PaperImg from "../../assets/Game/Paper.svg";
 import RockImg from "../../assets/Game/Rock.svg";
 import ScissorsImg from "../../assets/Game/Scissors.svg";
-import { ThemeToggels } from "../Theme/ThemeToggels";
-import { GetComputerChoise } from "./utils/GetComputerChoise";
+import { ACTION, CHOICE } from "../Game/constants/game";
+import { ThemeToggles } from "../Theme/ThemeToggles";
+import { MESSAGE } from "./constants/message";
+import { GetComputerChoice } from "./utils/GetComputerChoice";
 
 export const Game = () => {
-  const dispatch = useDispatch();
+  const Dispatch = useDispatch();
   const { PlayerChoice, ComputerChoice, Message, PlayerScore, ComputerScore } =
     useSelector((state) => state);
-  const Images = {
+  const IMAGES = {
     PAPER: PaperImg,
     ROCK: RockImg,
     SCISSORS: ScissorsImg,
   };
 
   // логика победы
-  const CheckGameStatus = (player, computer) => {
+  const CheckGameStatus = (Player, Computer) => {
     if (
-      (player === "PAPER" && computer === "ROCK") ||
-      (player === "ROCK" && computer === "SCISSORS") ||
-      (player === "SCISSORS" && computer === "PAPER")
+      (Player === CHOICE.PAPER && Computer === CHOICE.ROCK) ||
+      (Player === CHOICE.ROCK && Computer === CHOICE.SCISSORS) ||
+      (Player === CHOICE.SCISSORS && Computer === CHOICE.PAPER)
     ) {
-      dispatch({ type: "INCREMENT_PLAYER_SCORE" });
-      dispatch({ type: "SET_MASSGE", payload: "YOU WON ! 🎉" });
-    } else if (player === computer) {
-      dispatch({ type: "SET_MASSGE", payload: "IT'S DRAW ! 🤝" });
+      Dispatch({ type: ACTION.INCREMENT_PLAYER_SCORE });
+      Dispatch({ type: ACTION.SET_MESSAGE, payload: MESSAGE.WON });
+    } else if (Player === Computer) {
+      Dispatch({ type: ACTION.SET_MESSAGE, payload: MESSAGE.DRAW });
     } else {
-      dispatch({ type: "INCREMENT_COMPUTER_SCORE" });
-      dispatch({ type: "SET_MASSGE", payload: "YOU LOSE ! 😥" });
+      Dispatch({ type: ACTION.INCREMENT_COMPUTER_SCORE });
+      Dispatch({ type: ACTION.SET_MESSAGE, payload: MESSAGE.LOSE });
     }
   };
   // кнопки
   const ClickReset = () => {
-    dispatch({ type: "RESET_GAME" });
+    Dispatch({ type: ACTION.RESET_GAME });
   };
 
   const ClickSelect = (Player) => {
-    const Computer = GetComputerChoise();
-    dispatch({ type: "SET_PLAYER", payload: Player });
-    dispatch({ type: "SET_COMPUTER", payload: Computer });
+    const Computer = GetComputerChoice();
+    Dispatch({ type: ACTION.SET_PLAYER, payload: Player });
+    Dispatch({ type: ACTION.SET_COMPUTER, payload: Computer });
     CheckGameStatus(Player, Computer);
   };
 
   return (
     <div className="min-h-screen flex items-center justify-center">
-      <ThemeToggels />
+      <ThemeToggles />
       <section className="container mx-auto flex flex-col gap-8 items-center text-center">
         <h1
           className=" text-play-text
@@ -64,13 +66,13 @@ export const Game = () => {
           </button>
           <section className="flex gap-36">
             <p
-              className=" text-game-scoure  
+              className=" text-game-score  
             text-[#000000] dark:text-[#FFFFFF] font-semibold "
             >
               PLAYER SCORE: {PlayerScore}
             </p>
             <p
-              className="text-game-scoure 
+              className="text-game-score  
             text-[#000000]  dark:text-[#FFFFFF] font-semibold "
             >
               COMPUTER SCORE: {ComputerScore}
@@ -87,7 +89,7 @@ export const Game = () => {
         <section className="flex gap-14  items-center">
           <img
             className="dark:invert scale-x-[-1] cursor-not-allowed "
-            src={Images[PlayerChoice]}
+            src={IMAGES[PlayerChoice]}
             alt="игрок"
           />
           <p className="text-[#000000] dark:text-[#FFFFFF] font-bold text-game-vs ">
@@ -95,7 +97,7 @@ export const Game = () => {
           </p>
           <img
             className="dark:invert cursor-not-allowed"
-            src={Images[ComputerChoice]}
+            src={IMAGES[ComputerChoice]}
             alt="пк"
           />
         </section>

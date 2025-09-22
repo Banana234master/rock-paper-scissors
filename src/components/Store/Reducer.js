@@ -1,10 +1,12 @@
+import { CHOICE, THEME } from "../Game/constants/game";
+
 const startState = {
-  PlayerChoice: "PAPER",
-  ComputerChoice: "ROCK",
+  PlayerChoice: CHOICE.PAPER,
+  ComputerChoice: CHOICE.ROCK,
   Message: null,
   PlayerScore: 0,
   ComputerScore: 0,
-  Theme: "Dark",
+  Theme: THEME.DARK,
 };
 export const Reducer = (state = startState, action) => {
   switch (action.type) {
@@ -12,7 +14,7 @@ export const Reducer = (state = startState, action) => {
       return { ...state, PlayerChoice: action.payload };
     case "SET_COMPUTER":
       return { ...state, ComputerChoice: action.payload };
-    case "SET_MASSGE":
+    case "SET_MESSAGE  ":
       return { ...state, Message: action.payload };
     case "INCREMENT_PLAYER_SCORE":
       return { ...state, PlayerScore: state.PlayerScore + 1 };

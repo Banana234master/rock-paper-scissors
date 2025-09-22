@@ -8,7 +8,7 @@ export default {
         playText: "clamp(0.85rem, 0.3rem + 2vw, 2.3rem)",
         gameName: "clamp(0.85rem, 0.3rem + 2vw, 1.875rem)",
         gameButton: "clamp(0.85rem, 0.3rem + 2vw, 1.25rem)",
-        gameScoure: "clamp(0.85rem, 0.3rem + 2vw, 1.2rem)",
+        gameScore: "clamp(0.85rem, 0.3rem + 2vw, 1.2rem)",
         gameMessage: "clamp(0.85rem, 0.3rem + 2vw, 2.5rem)",
         gameVs: "clamp(0.85rem, 0.3rem + 2vw, 1.25rem)",
         gameText: "clamp(0.85rem, 0.3rem + 2vw, 1.2rem)",

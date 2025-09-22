@@ -1,12 +1,12 @@
 import { Link } from "react-router-dom";
 
-import { ThemeToggels } from "../Theme/ThemeToggels";
+import { ThemeToggles } from "../Theme/ThemeToggles";
 
 export const Play = () => {
   return (
     <div className="container mx-auto flex flex-col min-h-screen justify-center items-center ">
       <div className="flex gap-8 items-center justify-center">
-        <ThemeToggels />
+        <ThemeToggles />
         <Link to="/game">
           <button
             className="flex items-center justify-center cursor-pointer
