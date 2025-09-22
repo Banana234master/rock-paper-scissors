@@ -7,7 +7,7 @@ export const Play = () => {
     <div className="container mx-auto flex flex-col min-h-screen justify-center items-center ">
       <div className="flex gap-8 items-center justify-center">
         <ThemeToggels />
-        <Link to="/Game">
+        <Link to="/game">
           <button
             className="flex items-center justify-center cursor-pointer
             w-pbtn-w h-pbtn-h rounded-2xl text-play-button-text
