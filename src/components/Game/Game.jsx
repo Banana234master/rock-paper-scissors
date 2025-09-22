@@ -18,9 +18,7 @@ export const Game = () => {
   const GetComputerChoise = () => {
     const ComputerPull = ["PAPER", "ROCK", "SCISSORS"];
     const Random = Math.floor(Math.random() * ComputerPull.length);
-    if (Random === 0) return "PAPER";
-    if (Random === 1) return "ROCK";
-    return "SCISSORS";
+    return ComputerPull[Random];
   };
   // логика победы
   const CheckGameStatus = (player, computer) => {
