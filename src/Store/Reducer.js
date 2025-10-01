@@ -1,4 +1,4 @@
-import { ACTION, CHOICE, THEME } from "../Game/constants/game";
+import { ACTION, CHOICE, THEME } from "../components/Game/constants/game";
 
 const startState = {
   playerChoice: CHOICE.PAPER,
